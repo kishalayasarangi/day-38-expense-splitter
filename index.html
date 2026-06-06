@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Splitter</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1 class="app-title">Expense Splitter</h1>
+    <p class="subtitle">Split bills fairly among friends</p>
+
+    <div class="main-grid">
+
+      <!-- LEFT PANEL -->
+      <div class="left-panel">
+
+        <!-- ADD PEOPLE -->
+        <div class="card">
+          <h3>👥 People</h3>
+          <div class="input-row">
+            <input type="text" id="personInput" placeholder="Add person..."/>
+            <button onclick="addPerson()">Add</button>
+          </div>
+          <div class="people-list" id="peopleList">
+            <p class="empty-hint">Add people to split expenses with</p>
+          </div>
+        </div>
+
+        <!-- ADD EXPENSE -->
+        <div class="card">
+          <h3>💸 Add Expense</h3>
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" id="expenseDesc" placeholder="e.g. Dinner, Hotel..."/>
+          </div>
+          <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" id="expenseAmount" placeholder="0.00" min="0"/>
+          </div>
+          <div class="form-group">
+            <label>Paid by</label>
+            <select id="paidBy"></select>
+          </div>
+          <div class="form-group">
+            <label>Split among</label>
+            <div class="participants-grid" id="participantsGrid">
+              <p class="empty-hint">Add people first</p>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addExpense()">+ Add Expense</button>
+        </div>
+
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right-panel">
+
+        <!-- EXPENSES LIST -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📋 Expenses</h3>
+            <span id="totalExpense" class="total-badge">₹0 total</span>
+          </div>
+          <div class="expenses-list" id="expensesList">
+            <p class="empty-hint">No expenses yet</p>
+          </div>
+        </div>
+
+        <!-- BALANCES -->
+        <div class="card">
+          <h3>⚖️ Balances</h3>
+          <div class="balances-list" id="balancesList">
+            <p class="empty-hint">Add expenses to see balances</p>
+          </div>
+        </div>
+
+        <!-- SETTLEMENTS -->
+        <div class="card">
+          <h3>✅ Settlements</h3>
+          <p class="settlement-hint">Minimum transactions to settle all debts</p>
+          <div class="settlements-list" id="settlementsList">
+            <p class="empty-hint">No settlements needed</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>Day 38 of 120 · Kishalaya Sarangi · NIT Rourkela</footer>
+  <script src="script.js"></script>
+</body>
+</html>
